@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이정민의 미니홈피 - 자기소개</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+  <div class="hompy-wrapper">
+    <div class="diary-cover">
+      <div class="stitch-border">
+        <div class="diary-paper">
+          <aside class="left-section" id="left-section"></aside>
+          <main class="right-section">
+            <header id="main-header"></header>
+            <section class="page">
+              <div class="page-header">
+                <span class="badge">About me</span>
+                <span class="subtitle">ABOUT LEE JEONGMIN</span>
+              </div>
+
+              <div class="block">
+                <h3>🌱 안녕하세요, 이정민입니다!</h3>
+                <p>디자인적 감수성과 AI 기술을 함께 공부하는 <b>ICT융합디자인 · AI소프트웨어 복수전공생</b>이에요.
+                   사람이 쓰기 편한 화면을 고민하는 것도, 그 뒤에서 돌아가는 모델을 만드는 것도 좋아합니다.
+                   평일엔 수영과 플라잉요가로 체력을 쌓고, 주말엔 미래관에서 마라톤 강의를 듣고 있어요. 🔥</p>
+              </div>
+
+              <div class="block">
+                <h3>📌 기본 정보</h3>
+                <table class="info-table">
+                  <tbody>
+                    <tr><th>이름 / 학번</th><td>이정민 / <strong>2405040</strong></td></tr>
+                    <tr><th>전공</th><td><span class="major-tag">주전공</span> ICT융합디자인학과 &nbsp; <span class="major-tag">복수전공</span> AI소프트웨어학과</td></tr>
+                    <tr><th>생일</th><td>🎂 1999. 10. 12</td></tr>
+                    <tr><th>좌우명</th><td>"재밌어 보이면 일단 해 본다!"</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="block">
+                <h3>⚡ 성격 유형 : <span class="mbti-badge">ENTP</span> 뜨거운 논쟁을 즐기는 변론가</h3>
+                <table class="info-table">
+                  <tbody>
+                    <tr><th>성향 키워드</th><td>아이디어 뱅크, 지적 호기심, 창의적인 문제 해결사, 직관적인 통찰력</td></tr>
+                    <tr><th>학과와의 조화</th><td>틀에 얽매이지 않고 새로운 디자인 트렌드와 최신 AI 기술을 탐구하는 데 딱 맞는 성향이에요!</td></tr>
+                  </tbody>
+                </table>
+                <div class="tag-cloud" id="tags">
+                  <span class="hash-tag">#호기심천국</span>
+                  <span class="hash-tag">#디자인코딩러</span>
+                  <span class="hash-tag">#도전과성장</span>
+                  <span class="hash-tag">#도파민중독자</span>
+                  <span class="hash-tag">#그럴수있지</span>
+                </div>
+                <p class="hint" id="tag-hint" style="margin-top:6px;">해시태그에 마우스를 올려 보세요</p>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    <!-- 우측 상단 세로 탭 메뉴 (js/common.js 에서 생성) -->
+    <nav id="side-tabs"></nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const msgs = {
+        "#호기심천국": "궁금한 건 못 참아요. 새 기술이 나오면 일단 써 봐요!",
+        "#디자인앤코딩": "Figma로 그리고, 코드로 살려내는 게 제일 재밌어요.",
+        "#도전과성장": "복수전공 도전! 매 학기 조금씩 성장 중이에요.",
+        "#도파민중독자": "토론, 연애, 싸움, 게임 도파민 터지는 건 언제나 환영!",
+        "#그럴수있지": "상대방의 어떤 일이든 그럴 수 있다고 생각해요."
+      };
+      const hint = document.getElementById("tag-hint");
+      document.querySelectorAll("#tags .hash-tag").forEach((tag) => {
+        /* [mouseover / mouseout] 해시태그 설명 보기 */
+        tag.addEventListener("mouseover", () => { hint.textContent = msgs[tag.textContent]; hint.classList.add("ok"); });
+        tag.addEventListener("mouseout", () => { hint.textContent = "해시태그에 마우스를 올려 보세요"; hint.classList.remove("ok"); });
+        /* [click] 태그 선택 토글 */
+        tag.addEventListener("click", () => tag.classList.toggle("on"));
+      });
+    });
+  </script>
+</body>
+</html>

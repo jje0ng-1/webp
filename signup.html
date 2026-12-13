@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이정민의 미니홈피 - 회원가입</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="signup">
+  <div class="hompy-wrapper">
+    <div class="diary-cover">
+      <div class="stitch-border">
+        <div class="diary-paper">
+          <aside class="left-section" id="left-section"></aside>
+          <main class="right-section">
+            <header id="main-header"></header>
+            <section class="page">
+              <div class="page-header">
+                <span class="badge">Join</span>
+                <span class="subtitle">일촌 회원가입</span>
+              </div>
+
+              <form class="signup-form" id="signup-form" novalidate>
+                <div class="form-row">
+                  <label for="su-name">이름</label>
+                  <input type="text" id="su-name" name="name" placeholder="홍길동" required>
+                </div>
+                <div class="form-row">
+                  <label for="su-id">아이디</label>
+                  <input type="text" id="su-id" name="userid" placeholder="영문/숫자 4~12자" maxlength="12" required>
+                  <span class="hint" id="id-hint">영문 소문자와 숫자 4~12자</span>
+                </div>
+                <div class="form-row">
+                  <label for="su-pw">비밀번호</label>
+                  <input type="password" id="su-pw" name="pw" placeholder="8자 이상" required>
+                  <div class="strength"><span id="pw-bar"></span></div>
+                  <span class="hint" id="pw-hint">영문·숫자·특수문자를 섞으면 더 안전해요</span>
+                </div>
+                <div class="form-row">
+                  <label for="su-pw2">비밀번호 확인</label>
+                  <input type="password" id="su-pw2" name="pw2" required>
+                  <span class="hint" id="pw2-hint">&nbsp;</span>
+                </div>
+                <div class="form-row">
+                  <label for="su-email">이메일</label>
+                  <input type="email" id="su-email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-row">
+                  <label for="su-tel">연락처</label>
+                  <input type="tel" id="su-tel" name="tel" placeholder="010-0000-0000">
+                </div>
+                <div class="form-row">
+                  <label for="su-birth">생년월일</label>
+                  <input type="date" id="su-birth" name="birth">
+                </div>
+                <div class="form-row">
+                  <label for="su-grade">학년</label>
+                  <select id="su-grade" name="grade">
+                    <option value="">선택하세요</option>
+                    <option>1학년</option><option>2학년</option><option>3학년</option><option>4학년</option><option>졸업생/기타</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <span class="label">관계 (라디오)</span>
+                  <div class="choice-group">
+                    <label><input type="radio" name="relation" value="일촌" checked> 일촌</label>
+                    <label><input type="radio" name="relation" value="동기"> 동기</label>
+                    <label><input type="radio" name="relation" value="선후배"> 선후배</label>
+                    <label><input type="radio" name="relation" value="방문객"> 방문객</label>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <span class="label">관심 분야 (체크박스)</span>
+                  <div class="choice-group">
+                    <label><input type="checkbox" name="interest" value="디자인"> 디자인</label>
+                    <label><input type="checkbox" name="interest" value="AI"> AI</label>
+                    <label><input type="checkbox" name="interest" value="운동"> 운동</label>
+                    <label><input type="checkbox" name="interest" value="게임"> 게임</label>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="su-color">좋아하는 색 (내 일촌 색)</label>
+                  <div class="color-row">
+                    <input type="color" id="su-color" name="color" value="#5fa832">
+                    <div class="color-preview" id="color-preview">#5fa832</div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="su-visit">방문 빈도 : <b id="visit-out">3</b>회 / 주</label>
+                  <input type="range" id="su-visit" name="visit" min="0" max="7" value="3">
+                </div>
+                <div class="form-row full">
+                  <label for="su-intro">일촌에게 한마디 <span class="hint" id="intro-count">0 / 100</span></label>
+                  <textarea id="su-intro" name="intro" maxlength="100" placeholder="싸이월드 감성으로 한마디 남겨주세요★"></textarea>
+                </div>
+                <div class="form-row full">
+                  <label><input type="checkbox" id="su-agree" name="agree"> (필수) 미니홈피 이용약관 및 개인정보 수집에 동의합니다.</label>
+                </div>
+                <div class="form-actions">
+                  <button type="reset" class="btn">다시 쓰기</button>
+                  <button type="submit" class="btn primary">가입하기</button>
+                </div>
+              </form>
+              <div class="signup-result" id="signup-result"></div>
+              <p class="hint" style="margin-top:8px;">※ 입력한 정보는 서버로 전송되지 않고 이 화면에만 표시돼요.</p>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    <!-- 우측 상단 세로 탭 메뉴 (js/common.js 에서 생성) -->
+    <nav id="side-tabs"></nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("signup-form");
+      const $ = (id) => document.getElementById(id);
+
+      /* [focus / blur] 입력칸 강조 */
+      form.querySelectorAll("input:not([type=radio]):not([type=checkbox]), select, textarea").forEach((el) => {
+        el.addEventListener("focus", () => el.classList.add("focused"));
+        el.addEventListener("blur", () => el.classList.remove("focused"));
+      });
+
+      /* [input] 아이디 실시간 검사 */
+      $("su-id").addEventListener("input", (e) => {
+        const ok = /^[a-z0-9]{4,12}$/.test(e.target.value);
+        $("id-hint").textContent = ok ? "사용 가능한 아이디예요 ✓" : "영문 소문자와 숫자 4~12자";
+        $("id-hint").className = "hint " + (e.target.value ? (ok ? "ok" : "bad") : "");
+      });
+
+      /* [input] 비밀번호 강도 */
+      function checkPw2() {
+        const a = $("su-pw").value, b = $("su-pw2").value;
+        if (!b) { $("pw2-hint").innerHTML = "&nbsp;"; return; }
+        $("pw2-hint").textContent = a === b ? "비밀번호가 일치해요 ✓" : "비밀번호가 달라요";
+        $("pw2-hint").className = "hint " + (a === b ? "ok" : "bad");
+      }
+      $("su-pw").addEventListener("input", (e) => {
+        const v = e.target.value;
+        let score = 0;
+        if (v.length >= 8) score++;
+        if (/[a-zA-Z]/.test(v) && /[0-9]/.test(v)) score++;
+        if (/[^a-zA-Z0-9]/.test(v)) score++;
+        const colors = ["#e0566f", "#f0a43a", "#84c24a", "#3f7d1f"];
+        const labels = ["너무 짧아요", "약함", "보통", "강함 💪"];
+        $("pw-bar").style.width = (v ? (score + 1) * 25 : 0) + "%";
+        $("pw-bar").style.background = colors[score];
+        $("pw-hint").textContent = v ? "비밀번호 강도 : " + labels[score] : "영문·숫자·특수문자를 섞으면 더 안전해요";
+        checkPw2();
+      });
+      $("su-pw2").addEventListener("input", checkPw2);
+
+      /* [input] 색상 미리보기 / 범위 출력 / 글자 수 */
+      $("su-color").addEventListener("input", (e) => {
+        $("color-preview").textContent = e.target.value;
+        $("color-preview").style.background = e.target.value + "33";
+        $("color-preview").style.borderColor = e.target.value;
+      });
+      $("su-visit").addEventListener("input", (e) => ($("visit-out").textContent = e.target.value));
+      $("su-intro").addEventListener("input", (e) => ($("intro-count").textContent = e.target.value.length + " / 100"));
+
+      /* [change] 관심 분야 체크 시 안내 */
+      form.querySelectorAll("input[name=interest]").forEach((cb) =>
+        cb.addEventListener("change", () => {
+          const n = form.querySelectorAll("input[name=interest]:checked").length;
+          showToast(`관심 분야 ${n}개 선택됨`);
+        })
+      );
+
+      /* [submit] 가입 처리 */
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const errors = [];
+        if (!$("su-name").value.trim()) errors.push("이름");
+        if (!/^[a-z0-9]{4,12}$/.test($("su-id").value)) errors.push("아이디");
+        if ($("su-pw").value.length < 8) errors.push("비밀번호(8자 이상)");
+        if ($("su-pw").value !== $("su-pw2").value) errors.push("비밀번호 확인");
+        if (!$("su-email").checkValidity() || !$("su-email").value) errors.push("이메일");
+        if (!$("su-agree").checked) errors.push("약관 동의");
+        if (errors.length) {
+          alert("다음 항목을 확인해 주세요:\n- " + errors.join("\n- "));
+          return;
+        }
+        const data = new FormData(form);
+        const interests = data.getAll("interest");
+        const res = $("signup-result");
+        res.innerHTML = `
+          <b style="color:#2f6a17;font-size:13px">🎉 ${escapeHtml(data.get("name"))}님, 일촌 가입을 환영해요!</b><br>
+          아이디 : ${escapeHtml(data.get("userid"))} &nbsp;|&nbsp; 관계 : ${escapeHtml(data.get("relation"))} &nbsp;|&nbsp; 학년 : ${escapeHtml(data.get("grade") || "미선택")}<br>
+          관심 분야 : ${interests.length ? interests.map(escapeHtml).join(", ") : "없음"} &nbsp;|&nbsp; 주 ${data.get("visit")}회 방문 예정<br>
+          일촌 색 : <span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;background:${escapeHtml(data.get("color"))}"></span> ${escapeHtml(data.get("color"))}<br>
+          한마디 : ${escapeHtml(data.get("intro") || "-")}`;
+        res.classList.add("show");
+        res.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      /* [reset] 다시 쓰기 */
+      form.addEventListener("reset", (e) => {
+        if (!confirm("입력한 내용을 모두 지울까요?")) { e.preventDefault(); return; }
+        setTimeout(() => {
+          ["id-hint", "pw-hint", "pw2-hint"].forEach((id) => ($(id).className = "hint"));
+          $("pw-bar").style.width = 0;
+          $("visit-out").textContent = "3";
+          $("intro-count").textContent = "0 / 100";
+          $("color-preview").textContent = "#5fa832";
+          $("color-preview").style.background = "";
+          $("signup-result").classList.remove("show");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

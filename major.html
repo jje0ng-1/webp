@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이정민의 미니홈피 - 학과소개</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="major">
+  <div class="hompy-wrapper">
+    <div class="diary-cover">
+      <div class="stitch-border">
+        <div class="diary-paper">
+          <aside class="left-section" id="left-section"></aside>
+          <main class="right-section">
+            <header id="main-header"></header>
+            <section class="page">
+              <div class="page-header">
+                <span class="badge">Major</span>
+                <span class="subtitle">ICT융합디자인 × AI소프트웨어</span>
+              </div>
+
+              <div class="grid-2">
+                <div class="block major-card">
+                  <div class="major-emoji">🎨</div>
+                  <div>
+                    <h4>ICT융합디자인학과 <span class="major-tag">주전공</span></h4>
+                    <p>디자인 사고와 ICT 기술을 결합해 사용자 경험(UX), 인터랙션, 디지털 콘텐츠를 기획하고 만드는 학과예요.</p>
+                  </div>
+                </div>
+                <div class="block major-card" style="margin-top:0">
+                  <div class="major-emoji">🤖</div>
+                  <div>
+                    <h4>AI소프트웨어학과 <span class="major-tag">복수전공</span></h4>
+                    <p>프로그래밍과 소프트웨어 공학을 바탕으로 자연어처리, 컴퓨터비전 등 인공지능 기술을 배우는 학과예요.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="block">
+                <h3>📚 이번 학기 수강 과목 소개 <span class="hint" style="font-weight:normal">제목을 클릭하면 펼쳐져요</span></h3>
+                <div id="accordion">
+                  <div class="accordion-item open">
+                    <button type="button" class="accordion-head">💬 자연어처리 <span class="arrow">▼</span></button>
+                    <div class="accordion-body">문장을 컴퓨터가 이해하도록 토큰화, 임베딩, 트랜스포머 모델 등을 배우고 간단한 챗봇과 텍스트 분류기를 만들어 봐요.</div>
+                  </div>
+                  <div class="accordion-item">
+                    <button type="button" class="accordion-head">👁️ 컴퓨터비전 <span class="arrow">▼</span></button>
+                    <div class="accordion-body">이미지 처리의 기초부터 CNN 기반 객체 인식까지, 컴퓨터가 '보는' 방법을 배워요.</div>
+                  </div>
+                  <div class="accordion-item">
+                    <button type="button" class="accordion-head">🧊 AI 3D 콘텐츠 프로그래밍 <span class="arrow">▼</span></button>
+                    <div class="accordion-body">3D 그래픽스와 생성형 AI를 결합해 인터랙티브한 3D 콘텐츠를 직접 만들어 봐요. 디자인 전공과 가장 시너지가 큰 과목!</div>
+                  </div>
+                  <div class="accordion-item">
+                    <button type="button" class="accordion-head">🐙 오픈소스소프트웨어 <span class="arrow">▼</span></button>
+                    <div class="accordion-body">Git과 GitHub로 협업하는 방법, 오픈소스 라이선스와 기여 방법을 배워요.</div>
+                  </div>
+                  <div class="accordion-item">
+                    <button type="button" class="accordion-head">🌐 웹프로그래밍 (온라인) <span class="arrow">▼</span></button>
+                    <div class="accordion-body">HTML, CSS, JavaScript로 웹페이지를 만드는 과목이에요. 바로 이 미니홈피가 그 결과물! 🌱</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="block">
+                <h3>✨ 두 전공의 시너지</h3>
+                <p>디자인으로 <b>“무엇을, 왜”</b> 만들지 고민하고, AI 소프트웨어로 <b>“어떻게”</b> 만들지 해결해요.
+                   사람 중심의 AI 서비스를 기획부터 구현까지 혼자서도 해낼 수 있는 융합형 인재가 목표입니다!</p>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    <!-- 우측 상단 세로 탭 메뉴 (js/common.js 에서 생성) -->
+    <nav id="side-tabs"></nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      /* [click] 아코디언 열고 닫기 */
+      document.querySelectorAll(".accordion-head").forEach((head) => {
+        head.addEventListener("click", () => head.parentElement.classList.toggle("open"));
+      });
+    });
+  </script>
+</body>
+</html>

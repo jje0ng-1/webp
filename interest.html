@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이정민의 미니홈피 - 관심사</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="interest">
+  <div class="hompy-wrapper">
+    <div class="diary-cover">
+      <div class="stitch-border">
+        <div class="diary-paper">
+          <aside class="left-section" id="left-section"></aside>
+          <main class="right-section">
+            <header id="main-header"></header>
+            <section class="page">
+              <div class="page-header">
+                <span class="badge">Interest</span>
+                <span class="subtitle">HOBBY · GAME · KEYWORDS</span>
+              </div>
+
+              <div class="grid-2">
+                <div class="block workout-card">
+                  <div class="workout-icon">🏊‍♀️</div>
+                  <div><h4>수영 (Swimming)</h4><p>물살을 가르며 스트레스를 날리고 지구력과 전신 밸런스를 잡는 최애 운동!</p></div>
+                </div>
+                <div class="block workout-card" style="margin-top:0">
+                  <div class="workout-icon">🧘‍♀️</div>
+                  <div><h4>플라잉요가 (Flying Yoga)</h4><p>해먹에 몸을 맡겨 척추를 늘리고 코어 힘과 유연성을 함께 기르는 힐링 루틴!</p></div>
+                </div>
+              </div>
+
+              <div class="block">
+                <h3>💡 요즘 빠져 있는 관심 분야</h3>
+                <div class="meter"><div class="meter-top"><span>UX/UI 디자인</span><span>90%</span></div><div class="meter-bar"><span data-w="90"></span></div></div>
+                <div class="meter"><div class="meter-top"><span>LLM</span><span>50%</span></div><div class="meter-bar"><span data-w="80"></span></div></div>
+                <div class="meter"><div class="meter-top"><span>3D 콘텐츠</span><span>70%</span></div><div class="meter-bar"><span data-w="70"></span></div></div>
+                <div class="meter"><div class="meter-top"><span>수영</span><span>80%</span></div><div class="meter-bar"><span data-w="90"></span></div></div>
+              </div>
+
+              <div class="block">
+                <h3>🎮 미니게임 센터 <span class="hint" style="font-weight:normal">Enter 키로도 입력돼요</span></h3>
+                <div class="grid-3">
+                  <div class="game-box">
+                    <div class="game-icon">🎰</div>
+                    <div class="game-name">LOTTO</div>
+                    <div class="game-desc">로또를 구입하세요.<br>1장 = 1,000원 (최대 5장)</div>
+                    <div class="game-input-row">
+                      <input type="number" id="lotto-input" class="game-input" placeholder="ex) 3000" min="1000" step="1000">
+                      <button type="button" class="btn" id="lotto-btn">입력</button>
+                    </div>
+                    <div id="lotto-result" class="game-result">게임 결과</div>
+                  </div>
+                  <div class="game-box">
+                    <div class="game-icon">⚾</div>
+                    <div class="game-name">숫자 야구</div>
+                    <div class="game-desc">중복 없는 3자리 숫자를 맞혀 보세요!</div>
+                    <div class="game-input-row">
+                      <input type="text" id="baseball-input" class="game-input" placeholder="ex) 359" maxlength="3" inputmode="numeric">
+                      <button type="button" class="btn" id="baseball-btn">입력</button>
+                    </div>
+                    <div id="baseball-result" class="game-result">게임 결과</div>
+                  </div>
+                  <div class="game-box">
+                    <div class="game-icon">🌉</div>
+                    <div class="game-name">다리 건너기</div>
+                    <div class="game-desc">다리의 길이를 입력하세요.<br>(3~20칸)</div>
+                    <div class="game-input-row">
+                      <input type="number" id="bridge-input" class="game-input" placeholder="ex) 5" min="3" max="20">
+                      <button type="button" class="btn" id="bridge-btn">입력</button>
+                    </div>
+                    <div id="bridge-result" class="game-result">게임 결과</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    <!-- 우측 상단 세로 탭 메뉴 (js/common.js 에서 생성) -->
+    <nav id="side-tabs"></nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    /* ---------- LOTTO ---------- */
+    function playLotto() {
+      const money = parseInt(document.getElementById("lotto-input").value, 10);
+      const result = document.getElementById("lotto-result");
+      if (isNaN(money) || money < 1000) {
+        result.innerHTML = "<span style='color:#e0566f'>1,000원 이상 입력하세요!</span>";
+        return;
+      }
+      const count = Math.min(Math.floor(money / 1000), 5);
+      const lines = [];
+      for (let i = 0; i < count; i++) {
+        const nums = new Set();
+        while (nums.size < 6) nums.add(Math.floor(Math.random() * 45) + 1);
+        lines.push([...nums].sort((a, b) => a - b).join(", "));
+      }
+      result.innerHTML = `<b style="color:#3f7d1f;font-size:10px">${count}장 발권 완료!</b>` +
+        lines.map((l) => `<span style="font-size:9px;color:#333">${l}</span>`).join("");
+    }
+
+    /* ---------- 숫자 야구 (매 게임 새 정답) ---------- */
+    function newAnswer() {
+      const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(() => Math.random() - 0.5);
+      return digits.slice(0, 3).join("");
+    }
+    let answer = newAnswer();
+    let tries = 0;
+    function playBaseball() {
+      const guess = document.getElementById("baseball-input").value.trim();
+      const result = document.getElementById("baseball-result");
+      if (!/^[1-9]{3}$/.test(guess) || new Set(guess).size !== 3) {
+        result.innerHTML = "<span style='color:#e0566f'>1~9 중 서로 다른 3자리!</span>";
+        return;
+      }
+      tries++;
+      let s = 0, b = 0;
+      for (let i = 0; i < 3; i++) {
+        if (guess[i] === answer[i]) s++;
+        else if (answer.includes(guess[i])) b++;
+      }
+      if (s === 3) {
+        result.innerHTML = `<b style="color:#3f7d1f">🎉 홈런! ${tries}번 만에 성공</b><span style="font-size:9px">새 게임이 시작됐어요</span>`;
+        answer = newAnswer(); tries = 0;
+      } else if (s === 0 && b === 0) {
+        result.innerHTML = `<span>OUT (${tries}회)</span>`;
+      } else {
+        result.innerHTML = `<b style="color:#2f6a17">${s}S ${b}B</b><span style="font-size:9px">${tries}번째 시도</span>`;
+      }
+      document.getElementById("baseball-input").select();
+    }
+
+    /* ---------- 다리 건너기 ---------- */
+    function playBridge() {
+      const len = parseInt(document.getElementById("bridge-input").value, 10);
+      const result = document.getElementById("bridge-result");
+      if (isNaN(len) || len < 3 || len > 20) {
+        result.innerHTML = "<span style='color:#e0566f'>3~20 사이 숫자를 입력하세요!</span>";
+        return;
+      }
+      let path = "";
+      for (let i = 1; i <= len; i++) {
+        if (Math.random() < 0.12) {
+          result.innerHTML = `<span style="font-size:10px">${path}💥</span><span style="color:#e0566f">${i}번째 칸에서 추락!</span>`;
+          return;
+        }
+        path += "🟩";
+      }
+      result.innerHTML = `<span style="font-size:10px">${path}</span><b style="color:#3f7d1f">🌉 ${len}칸 무사 통과!</b>`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      /* [click] 버튼 입력 */
+      document.getElementById("lotto-btn").addEventListener("click", playLotto);
+      document.getElementById("baseball-btn").addEventListener("click", playBaseball);
+      document.getElementById("bridge-btn").addEventListener("click", playBridge);
+      /* [keydown] Enter 입력 */
+      [["lotto-input", playLotto], ["baseball-input", playBaseball], ["bridge-input", playBridge]].forEach(([id, fn]) => {
+        document.getElementById(id).addEventListener("keydown", (e) => { if (e.key === "Enter") fn(); });
+      });
+      /* 관심도 막대 애니메이션 */
+      setTimeout(() => document.querySelectorAll(".meter-bar span").forEach((s) => (s.style.width = s.dataset.w + "%")), 150);
+    });
+  </script>
+</body>
+</html>

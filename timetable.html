@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이정민의 미니홈피 - 시간표</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="timetable">
+  <div class="hompy-wrapper">
+    <div class="diary-cover">
+      <div class="stitch-border">
+        <div class="diary-paper">
+          <aside class="left-section" id="left-section"></aside>
+          <main class="right-section">
+            <header id="main-header"></header>
+            <section class="page">
+              <div class="page-header">
+                <span class="badge">Timetable</span>
+                <span class="subtitle">2026학년도 2학기 주간 시간표</span>
+              </div>
+
+              <table class="timetable-table">
+                <thead>
+                  <tr><th class="time-col"></th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="time-cell">9</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                  <tr><td class="time-cell">10</td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="subject cell-nlp" data-info="자연어처리 · 토 10:00~11:00 · 미래관 B107">자연어처리<span class="location-sub">미래관B107</span></td></tr>
+                  <tr><td class="time-cell">11</td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="subject cell-cv" data-info="컴퓨터비전 · 토 11:00~12:00 · 미래관 B107">컴퓨터비전<span class="location-sub">미래관B107</span></td></tr>
+                  <tr><td class="time-cell">12</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                  <tr><td class="time-cell">1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                  <tr><td class="time-cell">2</td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="subject cell-ai3d" data-info="AI 3D 콘텐츠 프로그래밍 · 토 14:00~15:00 · 미래관 B111">AI 3D 콘텐츠 프로그래밍<span class="location-sub">미래관B111</span></td></tr>
+                  <tr><td class="time-cell">3</td><td></td><td></td><td></td><td></td><td></td>
+                    <td rowspan="2" class="subject cell-oss" data-info="오픈소스소프트웨어 · 토 15:00~17:00 (2시간 연강) · 미래관 B107">오픈소스소프트웨어<span class="location-sub">미래관B107</span></td></tr>
+                  <tr><td class="time-cell">4</td><td></td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+              </table>
+              <div class="tt-footer"><span>🌐 웹프로그래밍</span><span class="tag">온라인 / 비대면 강좌</span></div>
+              <div class="block tt-detail" id="tt-detail">📌 과목 칸에 마우스를 올리면 수업 정보가 표시돼요.</div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    <!-- 우측 상단 세로 탭 메뉴 (js/common.js 에서 생성) -->
+    <nav id="side-tabs"></nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const detail = document.getElementById("tt-detail");
+      const def = detail.textContent;
+      document.querySelectorAll(".subject").forEach((cell) => {
+        /* [mouseover / mouseout] 수업 정보 보기 */
+        cell.addEventListener("mouseover", () => (detail.textContent = "📌 " + cell.dataset.info));
+        cell.addEventListener("mouseout", () => (detail.textContent = def));
+      });
+    });
+  </script>
+</body>
+</html>

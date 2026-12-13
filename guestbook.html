@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이정민의 미니홈피 - 방명록</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="guestbook">
+  <div class="hompy-wrapper">
+    <div class="diary-cover">
+      <div class="stitch-border">
+        <div class="diary-paper">
+          <aside class="left-section" id="left-section"></aside>
+          <main class="right-section">
+            <header id="main-header"></header>
+            <section class="page">
+              <div class="page-header">
+                <span class="badge">Guestbook</span>
+                <span class="subtitle">ILCHON &amp; COMMENTS</span>
+              </div>
+
+              <div class="guestbook-form">
+                <form id="guest-form">
+                  <div class="gb-row">
+                    <input type="text" id="guest-author" class="gb-input" placeholder="일촌 닉네임" style="max-width:130px" maxlength="12" required>
+                    <input type="text" id="guest-msg" class="gb-input" placeholder="일촌평 한마디 남기기... (싸이월드 감성 환영★)" maxlength="80" required>
+                    <button type="submit" class="btn primary">등록</button>
+                  </div>
+                  <div class="gb-moods">
+                    <span>미니미 :</span>
+                    <label><input type="radio" name="mood" value="🐰" checked> 🐰</label>
+                    <label><input type="radio" name="mood" value="🐱"> 🐱</label>
+                    <label><input type="radio" name="mood" value="🐹"> 🐹</label>
+                    <label><input type="radio" name="mood" value="🌱"> 🌱</label>
+                    <label style="margin-left:auto"><input type="checkbox" id="guest-secret"> 비밀글</label>
+                  </div>
+                </form>
+              </div>
+              <div id="guestbook-items" class="guestbook-list"></div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    <!-- 우측 상단 세로 탭 메뉴 (js/common.js 에서 생성) -->
+    <nav id="side-tabs"></nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    const DEFAULT_GB = [
+      { mood: "🐰", author: "박진영 (남친)", date: "2026.12.13 20:43", msg: "누나 사랑해 내년부턴 같이 학교 다녀서 너무 좋아!!!!" },
+      { mood: "🐱", author: "이선우 (일촌)", date: "2026.09.15 11:20", msg: "토요일 10시부터 미래관 B107 풀강 실화냐구 ㅠㅠ 파이팅이다!! 🔥" },
+      { mood: "🐱", author: "김성현 (동기)", date: "2026.09.14 18:45", msg: "디자인이랑 AI 복수전공 멋지다! 나중에 웹프로그래밍 팀플 같이 하자 ㅋㅋ" },
+      { mood: "🐹", author: "박지민 (수영메이트)", date: "2026.09.13 09:10", msg: "정민아 내일 아침 수영 자유형 특훈 잊지 마라 🏊‍♀️ 어푸어푸~" }
+      
+    ];
+    let book = JSON.parse(localStorage.getItem("hompy-guestbook") || "null") || DEFAULT_GB;
+
+    function save() { localStorage.setItem("hompy-guestbook", JSON.stringify(book)); }
+    function render() {
+      const box = document.getElementById("guestbook-items");
+      box.innerHTML = book.map((g, i) => `
+        <div class="guestbook-item">
+          <div class="gb-mood">${escapeHtml(g.mood)}</div>
+          <div class="gb-content">
+            <div class="guestbook-meta">
+              <span>${escapeHtml(g.author)}</span>
+              <span class="date">${escapeHtml(g.date)}${g.mine ? `<button class="gb-del" data-i="${i}">삭제</button>` : ""}</span>
+            </div>
+            <div class="guestbook-body">${g.secret ? "🔒 비밀글입니다." : escapeHtml(g.msg)}</div>
+          </div>
+        </div>`).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      render();
+      const form = document.getElementById("guest-form");
+      /* [submit] 방명록 등록 */
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const author = document.getElementById("guest-author").value.trim();
+        const msg = document.getElementById("guest-msg").value.trim();
+        if (!author || !msg) return;
+        const n = new Date();
+        const p = (v) => String(v).padStart(2, "0");
+        book.unshift({
+          mood: form.mood.value,
+          author: author + " (방문객)",
+          date: `${n.getFullYear()}.${p(n.getMonth() + 1)}.${p(n.getDate())} ${p(n.getHours())}:${p(n.getMinutes())}`,
+          msg,
+          secret: document.getElementById("guest-secret").checked,
+          mine: true
+        });
+        save(); render();
+        form.reset();
+        showToast("방명록이 등록되었어요 🌱");
+      });
+      /* [click] 내가 쓴 글 삭제 (이벤트 위임) */
+      document.getElementById("guestbook-items").addEventListener("click", (e) => {
+        if (!e.target.matches(".gb-del")) return;
+        if (confirm("이 방명록을 삭제할까요?")) {
+          book.splice(Number(e.target.dataset.i), 1);
+          save(); render();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
