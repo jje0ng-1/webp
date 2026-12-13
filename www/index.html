@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이정민의 미니홈피 - 홈</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div class="hompy-wrapper">
+    <div class="diary-cover">
+      <div class="stitch-border">
+        <div class="diary-paper">
+          <aside class="left-section" id="left-section"></aside>
+          <main class="right-section">
+            <header id="main-header"></header>
+            <section class="page">
+              <div class="page-header">
+                <span class="badge">Home</span>
+                <span class="subtitle">TODAY STORY &amp; MINIROOM</span>
+              </div>
+
+              <div class="home-top">
+                <div>
+                  <div class="section-title">updated news</div>
+                  <ul class="news-list">
+                    <li><a href="timetable.html">[시간표] 2학기 토요일 시간표가 등록되었습니다.</a> <span class="new-n">N</span></li>
+                    <li><a href="interest.html">[관심사] 플라잉요가 &amp; 미니게임 센터 오픈!</a> <span class="new-n">N</span></li>
+                    <li><a href="major.html">[학과소개] ICT융합디자인 &amp; AI 복수전공 스토리</a> <span>09.15</span></li>
+                    <li><a href="signup.html">[회원가입] 일촌 신청은 여기서 해주세요 ♥</a> <span>09.14</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="section-title">&nbsp;</div>
+                  <div class="stat-grid">
+                    <a href="about.html">자기소개 <small>1/1</small></a>
+                    <a href="photo.html">사진첩 <small>6/6 <span class="new-n">N</span></small></a>
+                    <a href="career.html">하는 일 <small>5/5</small></a>
+                    <a href="guestbook.html">방명록 <small id="gb-count">3</small></a>
+                    <a href="timetable.html">시간표 <small>5과목</small></a>
+                    <a href="school.html">학교링크 <small>↗</small></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-title">Mini Room</div>
+              <div class="miniroom-display" id="miniroom" title="미니룸을 클릭하면 미니미가 이동해요!">
+                <div class="miniroom-avatar" id="minimi" style="left:10%; top:42%;" title="더블클릭해 보세요">👩‍💻</div>
+                <div class="miniroom-speech" id="miniroom-speech">"환영해! 내 미니홈피에 놀러와줘서 고마워 🌱"</div>
+              </div>
+              <div class="miniroom-meta"><span>▶ 내 스토리룸 &nbsp; ▶ 스토리룸 설정</span><span>미니룸을 클릭해 보세요</span></div>
+
+              <div class="friends-say">
+                <b>Friends say ✿</b>
+                <input type="text" id="fs-input" maxlength="40" placeholder="일촌에게 하고 싶은 이야기를 남겨주세요! (Enter)">
+                <button type="button" class="btn" id="fs-btn">확인</button>
+              </div>
+              <ul class="friends-list" id="fs-list">
+                <li>박진영 : 누나 디자인 천재야??! 홈피 넘 귀여워...</li>
+                <li>이선우 : 토요일 풀강 파이팅!! 🔥</li>
+                <li>김성현 : 미니홈피 배경 너무 귀엽다 ㅋㅋ</li>
+              </ul>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    <!-- 우측 상단 세로 탭 메뉴 (js/common.js 에서 생성) -->
+    <nav id="side-tabs"></nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const room = document.getElementById("miniroom");
+      const minimi = document.getElementById("minimi");
+      const speech = document.getElementById("miniroom-speech");
+      const lines = ["카페에서 코딩하는 중 ☕️", "오늘도 수영 다녀왔어 🏊‍♀️", "일촌 신청 환영 ♥", "토요일은 미래관 B107로 놀러 오세요!", "나는 심심한 게 제일 싫어"];
+
+      /* [click] 미니룸을 클릭하면 미니미가 그 위치로 이동 */
+      room.addEventListener("click", (e) => {
+        if (e.target === minimi) return;
+        const r = room.getBoundingClientRect();
+        const x = Math.min(Math.max(e.clientX - r.left - 20, 0), r.width - 50);
+        const y = Math.min(Math.max(e.clientY - r.top - 25, 0), r.height - 90);
+        minimi.style.left = x + "px";
+        minimi.style.top = y + "px";
+      });
+
+      /* [dblclick] 미니미 더블클릭 → 말풍선 변경 */
+      minimi.addEventListener("dblclick", () => {
+        speech.textContent = '"' + lines[Math.floor(Math.random() * lines.length)] + '"';
+        minimi.textContent = minimi.textContent === "👩‍💻" ? "🏊‍♀️" : "👩‍💻";
+      });
+
+      /* [keydown] Enter로 일촌평 남기기 */
+      const input = document.getElementById("fs-input");
+      const list = document.getElementById("fs-list");
+      function addSay() {
+        const v = input.value.trim();
+        if (!v) { showToast("내용을 입력해 주세요!"); return; }
+        const li = document.createElement("li");
+        li.textContent = "방문객 : " + v;
+        list.prepend(li);
+        input.value = "";
+      }
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") addSay(); });
+      document.getElementById("fs-btn").addEventListener("click", addSay);
+
+      const gb = JSON.parse(localStorage.getItem("hompy-guestbook") || "null");
+      if (gb) document.getElementById("gb-count").textContent = gb.length;
+    });
+  </script>
+</body>
+</html>

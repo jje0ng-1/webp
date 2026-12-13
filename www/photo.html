@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이정민의 미니홈피 - 사진</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="photo">
+  <div class="hompy-wrapper">
+    <div class="diary-cover">
+      <div class="stitch-border">
+        <div class="diary-paper">
+          <aside class="left-section" id="left-section"></aside>
+          <main class="right-section">
+            <header id="main-header"></header>
+            <section class="page">
+              <div class="page-header">
+                <span class="badge">Photo</span>
+                <span class="subtitle">MY ALBUM</span>
+              </div>
+
+              <div class="filter-bar" id="filter-bar">
+                <button type="button" class="btn on" data-filter="all">전체</button>
+                <button type="button" class="btn" data-filter="daily">일상</button>
+                <button type="button" class="btn" data-filter="sport">운동</button>
+                <button type="button" class="btn" data-filter="school">학교</button>
+              </div>
+
+              <div class="gallery" id="gallery">
+                <figure class="photo-item" data-cat="daily">
+                  <img src="https://postfiles.pstatic.net/MjAyNjA5MTVfMTgg/MDAxNzg5NDQ1NzMzNDQ5.nRanu5AR64TWKjh0CorXi5fYawnjBHhTy2yJ-DPqLugg.6a4K98WRFtDBYyIXsynr-bNtDHWqA88YrJH0Uftfb1wg.JPEG/KakaoTalk_20260915_131506122.jpg?type=w966"
+                       alt="프로필 사진" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='images/profile-placeholder.svg';">
+                  <figcaption>📸 2026.09.15 프로필 사진</figcaption>
+                </figure>
+                <figure class="photo-item" data-cat="daily">
+                  <img src="images/bg.png" alt="풀밭 배경">
+                  <figcaption>🌿 미니홈피 배경, 풀밭 친구들</figcaption>
+                </figure>
+                <figure class="photo-item" data-cat="sport">
+                  <div class="ph" style="background:linear-gradient(135deg,#bfe6f2,#7cc6df)">🏊‍♀️</div>
+                  <figcaption>🏊‍♀️ 아침 수영 자유형 특훈</figcaption>
+                </figure>
+                <figure class="photo-item" data-cat="sport">
+                  <div class="ph" style="background:linear-gradient(135deg,#fde8ee,#f5b7c6)">🧘‍♀️</div>
+                  <figcaption>🧘‍♀️ 플라잉요가 첫 거꾸로 매달리기</figcaption>
+                </figure>
+                <figure class="photo-item" data-cat="school">
+                  <div class="ph" style="background:linear-gradient(135deg,#fff3cf,#f1d98f)">🏫</div>
+                  <figcaption>🏫 토요일 아침 미래관 B107</figcaption>
+                </figure>
+                <figure class="photo-item" data-cat="school">
+                  <div class="ph" style="background:linear-gradient(135deg,#e3f4d2,#a6d86b)">💻</div>
+                  <figcaption>💻 웹프로그래밍 과제 하는 밤</figcaption>
+                </figure>
+              </div>
+              <p class="hint" style="margin-top:10px;">※ 사진에 마우스를 올리면 설명이, 클릭하면 크게 볼 수 있어요. (ESC로 닫기)</p>
+
+              <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+                <div class="lightbox-inner">
+                  <div class="lightbox-view" id="lb-view"></div>
+                  <div class="lightbox-cap" id="lb-cap"></div>
+                  <button type="button" class="btn primary" id="lb-close">닫기</button>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    <!-- 우측 상단 세로 탭 메뉴 (js/common.js 에서 생성) -->
+    <nav id="side-tabs"></nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const items = document.querySelectorAll(".photo-item");
+      const lb = document.getElementById("lightbox");
+      const view = document.getElementById("lb-view");
+      const cap = document.getElementById("lb-cap");
+
+      items.forEach((item) => {
+        /* [mouseenter / mouseleave] 캡션 보이기 */
+        item.addEventListener("mouseenter", () => item.classList.add("hover"));
+        item.addEventListener("mouseleave", () => item.classList.remove("hover"));
+        /* [click] 크게 보기 */
+        item.addEventListener("click", () => {
+          const media = item.querySelector("img, .ph").cloneNode(true);
+          view.innerHTML = "";
+          view.style.background = media.classList.contains("ph") ? media.style.background : "";
+          if (media.classList.contains("ph")) view.textContent = media.textContent; else view.appendChild(media);
+          cap.textContent = item.querySelector("figcaption").textContent;
+          lb.classList.add("open");
+        });
+      });
+
+      function close() { lb.classList.remove("open"); }
+      document.getElementById("lb-close").addEventListener("click", close);
+      lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+      /* [keydown] ESC로 닫기 */
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+
+      /* [click] 카테고리 필터 */
+      document.querySelectorAll("#filter-bar .btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#filter-bar .btn").forEach((b) => b.classList.remove("on"));
+          btn.classList.add("on");
+          const f = btn.dataset.filter;
+          items.forEach((it) => it.classList.toggle("hide", f !== "all" && it.dataset.cat !== f));
+        });
+      });
+    });
+  </script>
+</body>
+</html>

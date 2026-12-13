@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이정민의 미니홈피 - 하는 일</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="career">
+  <div class="hompy-wrapper">
+    <div class="diary-cover">
+      <div class="stitch-border">
+        <div class="diary-paper">
+          <aside class="left-section" id="left-section"></aside>
+          <main class="right-section">
+            <header id="main-header"></header>
+            <section class="page">
+              <div class="page-header">
+                <span class="badge">Work &amp; Career</span>
+                <span class="subtitle">WHAT I DO</span>
+              </div>
+
+              <div class="grid-2">
+                <div class="block">
+                  <h3>🗓️ 나의 발자취</h3>
+                  <ul class="timeline">
+                    <li><div class="when">2024.03</div><div class="what">ICT융합디자인학과 입학</div><div class="desc">디자인 씽킹, 타이포그래피, UX 기초 학습</div></li>
+                    <li><div class="when">2025.11</div><div class="what">디자인 공모전 참가</div><div class="desc">소동물을 위한 관리 앱, 어르신을 위한 일자리 창출 앱 공모전 참가</div></li>
+                    <li><div class="when">2025.03</div><div class="what">AI소프트웨어학과 복수전공 시작</div><div class="desc">파이썬, 자료구조, 머신러닝 기초</div></li>
+                    <li class="now"><div class="when">2026.09 ~ NOW</div><div class="what">3학년 2학기 재학 중</div><div class="desc">자연어처리 · 컴퓨터비전 · AI 3D 콘텐츠 수강</div></li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="block">
+                    <h3>🛠️ 지금 하는 일</h3>
+                    <ul class="news-list">
+                      <li><span>📐 UI/UX 디자인 스터디 운영</span><span>매주 수</span></li>
+                      <li><span>💻 웹 미니홈피 제작 (이 사이트!)</span><span>진행 중</span></li>
+                      <li><span>🧘‍♀️ 요가 고급반</span><span>진행 중</span></li>
+                      <li><span>🏊‍♀️ 수영 중급반 도전</span><span>매일</span></li>
+                    </ul>
+                  </div>
+                  <div class="block">
+                    <h3>🧰 스킬</h3>
+                    <div class="meter"><div class="meter-top"><span>Figma</span><span>85%</span></div><div class="meter-bar"><span data-w="85"></span></div></div>
+                    <div class="meter"><div class="meter-top"><span>HTML · CSS · JS</span><span>75%</span></div><div class="meter-bar"><span data-w="75"></span></div></div>
+                    <div class="meter"><div class="meter-top"><span>Python · PyTorch</span><span>65%</span></div><div class="meter-bar"><span data-w="65"></span></div></div>
+                    <div class="meter"><div class="meter-top"><span>Git · GitHub</span><span>60%</span></div><div class="meter-bar"><span data-w="60"></span></div></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    <!-- 우측 상단 세로 탭 메뉴 (js/common.js 에서 생성) -->
+    <nav id="side-tabs"></nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      /* [load] 페이지 로드 후 스킬 막대 애니메이션 */
+      document.querySelectorAll(".meter-bar span").forEach((s) => (s.style.width = s.dataset.w + "%"));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이정민의 미니홈피 - 학교링크</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="school">
+  <div class="hompy-wrapper">
+    <div class="diary-cover">
+      <div class="stitch-border">
+        <div class="diary-paper">
+          <aside class="left-section" id="left-section"></aside>
+          <main class="right-section">
+            <header id="main-header"></header>
+            <section class="page">
+              <div class="page-header">
+                <span class="badge">School</span>
+                <span class="subtitle">MY UNIVERSITY LINKS</span>
+              </div>
+
+              <div class="school-hero">
+                <div class="emblem">🏫</div>
+                <div>
+                  <h3 id="school-name">한성대학교</h3>
+                  <p class="hint" style="margin-bottom:10px">ICT융합디자인학과 · AI소프트웨어학과 / 미래관에서 공부 중 🌱</p>
+                  <a class="btn primary" id="school-link" href="https://hansung.ac.kr" target="_blank" rel="noopener noreferrer">학교 홈페이지 바로가기 ↗</a>
+                </div>
+              </div>
+
+              <div class="block" style="margin-top:12px">
+                <h3>🔗 자주 가는 링크</h3>
+                <ul class="link-list">
+                  <li><a id="school-link-2" href="#" target="_blank" rel="noopener noreferrer"><span>🏫 학교 홈페이지</span><span>↗</span></a></li>
+                  <li><a href="https://github.com/jje0ng-1/webp.git" target="_blank" rel="noopener noreferrer"><span>🐙 GitHub (웹프로그래밍 과제)</span><span>↗</span></a></li>
+                </ul>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    <!-- 우측 상단 세로 탭 메뉴 (js/common.js 에서 생성) -->
+    <nav id="side-tabs"></nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("school-name").textContent = SCHOOL.name;
+      ["school-link", "school-link-2"].forEach((id) => (document.getElementById(id).href = SCHOOL.url));
+    });
+  </script>
+</body>
+</html>
